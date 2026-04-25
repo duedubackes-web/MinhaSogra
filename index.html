@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduardo & Ellie - 永恒的爱</title>
+    <style>
+        :root {
+            --romantic-pink: #ff75c3;
+            --royal-purple: #7028e4;
+            --gold: #ffd700;
+            --glass: rgba(255, 255, 255, 0.15);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--romantic-pink) 0%, var(--royal-purple) 100%);
+            font-family: 'PingFang SC', 'STHeiti', 'Microsoft YaHei', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            padding: 15px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid var(--glass);
+            border-radius: 30px;
+            width: 100%;
+            max-width: 480px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            color: var(--gold);
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            margin: 15px 0;
+            filter: drop-shadow(0 0 10px white);
+        }
+
+        .qualities-grid {
+            text-align: left;
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .quality-item {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .quality-item span {
+            color: var(--gold);
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .promise-text {
+            font-style: italic;
+            font-size: 15px;
+            color: #eee;
+            margin-bottom: 25px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(90deg, #ff0080, #ff8c00);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 10px 20px rgba(255, 0, 128, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-yes:hover { transform: scale(1.05); }
+
+        .btn-no {
+            background: transparent;
+            color: rgba(255,255,255,0.6);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .wa-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .wa-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .icon-wa {
+            font-size: 24px;
+            color: #25d366;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <h1>爱与承诺</h1>
+        <p>Love & Commitment</p>
+        
+        <div class="heart-icon">💖</div>
+
+        <p style="font-size: 18px;"><strong>亲爱的岳母大人 (Dear Mother-in-law),</strong></p>
+        
+        <div class="qualities-grid">
+            <div class="quality-item"><span>💎</span> 诚实与忠诚 (Honesty & Loyalty)</div>
+            <div class="quality-item"><span>👨‍🍳</span> 贴心的照料 (Dedicated Caregiver)</div>
+            <div class="quality-item"><span>💪</span> 永不放弃的努力 (Unstoppable Effort)</div>
+            <div class="quality-item"><span>🏠</span> 家庭责任感 (Family Responsibility)</div>
+            <div class="quality-item"><span>🚀</span> 不断追求进步 (Constant Improvement)</div>
+        </div>
+
+        <p class="promise-text">
+            "Eduardo 将尽其所能，成为最好的丈夫和女婿。" <br>
+            (Eduardo will do everything to be the best husband and son-in-law.)
+        </p>
+
+        <button class="btn-yes" onclick="celebrate()">是的，我同意！(YES, I AGREE! 💍)</button>
+        <button id="btnNo" class="btn-no" onmouseover="flee()">不同意 (No)</button>
+
+        <div class="wa-links">
+            <a href="https://wa.me/55..."><span class="icon-wa">💬</span> Eduardo</a>
+            <a href="https://wa.me/55..."><span class="icon-wa">💖</span> Ellie</a>
+        </div>
+    </div>
+
+    <script>
+        function flee() {
+            const btn = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.innerHTML = "点不到我 (Missed!)";
+        }
+
+        function celebrate() {
+            const card = document.getElementById('mainCard');
+            card.innerHTML = `
+                <h1 style="color: var(--gold); font-size: 50px;">🎊 恭喜! 🎊</h1>
+                <h2 style="margin: 20px 0;">祝贺新的家庭成员!</h2>
+                <p style="font-size: 20px;">Congratulations to the new family member!</p>
+                <div style="font-size: 80px; margin: 30px 0;">🧧✨🥂</div>
+                <p>Eduardo ❤️ Ellie</p>
+                <p style="color: var(--gold);">永远的幸福 (Eternal Happiness)</p>
+                <button class="btn-yes" style="margin-top:20px" onclick="location.reload()">返回 (Back)</button>
+            `;
+            // Efeito visual de confete simples
+            document.body.style.background = "linear-gradient(45deg, #7028e4, #ff75c3)";
+        }
+    </script>
+
+</body>
+</html>
